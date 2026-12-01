@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: asan-player-subtitle-backend
+    runtime: node
+    plan: free
+    rootDir: subtitle-backend
+    buildCommand: "echo 'No external npm packages required'"
+    startCommand: "npm start"
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20.18.0"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_WHISPER_MODEL
+        value: "whisper-large-v3"
+      - key: GROQ_TRANSLATION_MODEL
+        value: "llama-3.3-70b-versatile"
+      - key: MAX_SEGMENT_BYTES
+        value: "10485760"
+      - key: REQUEST_TIMEOUT_MS
+        value: "45000"
+      - key: CORS_ORIGIN
+        value: "*"
